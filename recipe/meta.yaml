@@ -1,5 +1,8 @@
 {% set name = "BFEE2" %}
 {% set version = "3.2.2.post1" %}
+{% set build = 1 %}
+{# Compare numeric release components, including for post releases. #}
+{% set legacy = version.split('.')[:3] | map('int') | list < [3, 2, 3] %}
 
 package:
   name: {{ name|lower }}
@@ -10,39 +13,46 @@ source:
   sha256: dbc9d29bd43ff01811c3860e6a3810bc5b2887952f6849d9c48b2977e90ff754
 
 build:
-  number: 0
+  number: {{ build }}
 
 outputs:
   - name: {{ name|lower }}
     build:
       noarch: python
-      number: 0
-      script: python -m pip install . -vv
+      number: {{ build }}
+      script: python -m pip install . --no-deps --no-build-isolation -vv
     requirements:
       host:
         - python {{ python_min }}
         - pip
         - setuptools
+        - wheel
       run:
         - python >={{ python_min }}
         - appdirs
         - MDAnalysis
         - matplotlib-base
-        - numpy <2.3
+        - numpy{{ ' <2.3' if legacy else '' }}
         - scipy
         - Pyside6
-        - parmed
+        - parmed >=4.3.1
         - requests
     test:
       requires:
         - python {{ python_min }}
       imports:
         - BFEE2
+        - BFEE2.commonTools.fileParser
+        - BFEE2.gui
+      files:
+        - check_install.py
+      commands:
+        - python check_install.py {{ 'legacy' if legacy else 'dual' }}
 
   - name: bfee3
     build:
       noarch: python
-      number: 0
+      number: {{ build }}
       script: python -c "print('bfee3 is an alias package for bfee2')"
     requirements:
       run:
@@ -51,8 +61,10 @@ outputs:
     test:
       requires:
         - python {{ python_min }}
+      files:
+        - check_install.py
       commands:
-        - python -c "import BFEE2"
+        - python check_install.py {{ 'legacy' if legacy else 'dual' }}
 
 about:
   home: https://github.com/fhh2626/BFEE2
