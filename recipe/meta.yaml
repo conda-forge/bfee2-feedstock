@@ -1,7 +1,7 @@
 {% set name = "BFEE2" %}
-{% set version = "3.2.2.post1" %}
-{% set build = 1 %}
-{# Compare numeric release components, including for post releases. #}
+{% set version = "3.2.3" %}
+{% set build = 0 %}
+# Compare numeric release components, including for post releases.
 {% set legacy = version.split('.')[:3] | map('int') | list < [3, 2, 3] %}
 
 package:
@@ -9,8 +9,8 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name|lower }}-{{ version }}.tar.gz
-  sha256: dbc9d29bd43ff01811c3860e6a3810bc5b2887952f6849d9c48b2977e90ff754
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name|lower }}-{{ version }}.tar.gz
+  sha256: 6904a2a20dd7d86d83920a2e58440dd299c6d35ab925c2db88c11bafb53f3805
 
 build:
   number: {{ build }}
