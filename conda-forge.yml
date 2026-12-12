@@ -1,3 +1,8 @@
+bot:
+  automerge: version
+  version_updates:
+    sources:
+      - pypi
 conda_forge_output_validation: true
 github:
   branch_name: main
