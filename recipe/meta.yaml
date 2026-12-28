@@ -1,6 +1,6 @@
 {% set name = "BFEE2" %}
 {% set version = "3.2.3" %}
-{% set build = 0 %}
+{% set build = 1 %}
 # Compare numeric release components, including for post releases.
 {% set legacy = version.split('.')[:3] | map('int') | list < [3, 2, 3] %}
 
@@ -21,6 +21,11 @@ outputs:
       noarch: python
       number: {{ build }}
       script: python -m pip install . --no-deps --no-build-isolation -vv
+      entry_points:
+        - bfee2 = BFEE2.launcher:main
+        - bfee3 = BFEE2.launcher:main
+        - bfee2gui = BFEE2.launcher:main
+        - bfee3gui = BFEE2.launcher:main
     requirements:
       host:
         - python {{ python_min }}
