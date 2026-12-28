@@ -84,3 +84,8 @@ if __name__ == '__main__':
     check_launcher('BFEE2Gui.py', legacy)
     if not legacy:
         check_launcher('BFEE3Gui.py', legacy)
+        for command in ('bfee2', 'bfee3', 'bfee2gui', 'bfee3gui'):
+            if os.name == 'posix':
+                check_launcher(command, legacy)
+            elif not (Path(sysconfig.get_path('scripts')) / f'{command}.exe').is_file():
+                raise AssertionError(f'Missing command: {command}.exe')
