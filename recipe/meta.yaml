@@ -1,6 +1,6 @@
 {% set name = "BFEE2" %}
-{% set version = "3.2.3" %}
-{% set build = 1 %}
+{% set version = "3.2.3.post1" %}
+{% set build = 0 %}
 # Compare numeric release components, including for post releases.
 {% set legacy = version.split('.')[:3] | map('int') | list < [3, 2, 3] %}
 
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name|lower }}-{{ version }}.tar.gz
-  sha256: 6904a2a20dd7d86d83920a2e58440dd299c6d35ab925c2db88c11bafb53f3805
+  sha256: 273bb8a63d450b9b28add8714ab5b381cb46e057cdb076b558f6e52193b83d06
 
 build:
   number: {{ build }}
